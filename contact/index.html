@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Bare Minimal</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/">
+                    <h1 data-en="Bare Minimal" data-de="Bare Minimal">Bare Minimal</h1>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="/" data-en="Home" data-de="Startseite">Home</a>
+                <a href="/about-us/" data-en="About Us" data-de="Über Uns">About Us</a>
+                <a href="/contact/" class="active" data-en="Contact" data-de="Kontakt">Contact</a>
+                <a href="/impress/" data-en="Impress" data-de="Impressum">Impress</a>
+                <a href="/setup/" data-en="Setup" data-de="Einrichtung">Setup</a>
+            </div>
+            <div class="nav-controls">
+                <button id="theme-toggle" class="control-btn" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button id="lang-toggle" class="control-btn" data-en="German" data-de="English">German</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content-page">
+        <section class="page-header">
+            <h1 data-en="Contact Us" data-de="Kontaktieren Sie Uns">Contact Us</h1>
+            <p data-en="Get in touch with the Bare Minimal team" data-de="Kontaktieren Sie das Bare Minimal Team">Get in touch with the Bare Minimal team</p>
+        </section>
+
+        <section class="contact-content">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <div class="contact-card animate-fade-in">
+                        <div class="contact-icon">📧</div>
+                        <h3 data-en="Email" data-de="E-Mail">Email</h3>
+                        <p>info@bareminimal.example</p>
+                        <a href="mailto:info@bareminimal.example" class="btn btn-secondary" data-en="Send Email" data-de="E-Mail senden">Send Email</a>
+                    </div>
+
+                    <div class="contact-card animate-fade-in" style="animation-delay: 0.1s;">
+                        <div class="contact-icon">📞</div>
+                        <h3 data-en="Phone" data-de="Telefon">Phone</h3>
+                        <p>+49 123 456789</p>
+                        <a href="tel:+49123456789" class="btn btn-secondary" data-en="Call Us" data-de="Anrufen">Call Us</a>
+                    </div>
+
+                    <div class="contact-card animate-fade-in" style="animation-delay: 0.2s;">
+                        <div class="contact-icon">📍</div>
+                        <h3 data-en="Location" data-de="Standort">Location</h3>
+                        <p>Street Address 123<br>12345 City<br>Germany</p>
+                    </div>
+                </div>
+
+                <div class="contact-form-container animate-fade-in">
+                    <h2 data-en="Send us a message" data-de="Senden Sie uns eine Nachricht">Send us a message</h2>
+                    <form class="contact-form" id="contact-form">
+                        <div class="form-group">
+                            <label data-en="Name" data-de="Name">Name</label>
+                            <input type="text" id="name" name="name" required placeholder="">
+                        </div>
+
+                        <div class="form-group">
+                            <label data-en="Email" data-de="E-Mail">Email</label>
+                            <input type="email" id="email" name="email" required placeholder="">
+                        </div>
+
+                        <div class="form-group">
+                            <label data-en="Subject" data-de="Betreff">Subject</label>
+                            <input type="text" id="subject" name="subject" required placeholder="">
+                        </div>
+
+                        <div class="form-group">
+                            <label data-en="Message" data-de="Nachricht">Message</label>
+                            <textarea id="message" name="message" rows="6" required placeholder=""></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary" data-en="Send Message" data-de="Nachricht senden">Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 data-en="Bare Minimal" data-de="Bare Minimal">Bare Minimal</h3>
+                <p data-en="Crafting the future of minimal computing" data-de="Die Zukunft des minimalen Computings gestalten">
+                    Crafting the future of minimal computing
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4 data-en="Quick Links" data-de="Schnellzugriff">Quick Links</h4>
+                <a href="/about-us/" data-en="About Us" data-de="Über Uns">About Us</a>
+                <a href="/contact/" data-en="Contact" data-de="Kontakt">Contact</a>
+                <a href="/impress/" data-en="Impress" data-de="Impressum">Impress</a>
+                <a href="/datenschutzrichtlinien/" data-en="Privacy Policy" data-de="Datenschutzrichtlinien">Privacy Policy</a>
+                <a href="/credit/" data-en="Credits" data-de="Danksagungen">Credits</a>
+            </div>
+            <div class="footer-section">
+                <h4 data-en="Resources" data-de="Ressourcen">Resources</h4>
+                <a href="/setup/" data-en="Setup" data-de="Einrichtung">Setup</a>
+                <a href="/admin/" data-en="Admin" data-de="Admin">Admin</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Bare Minimal. <span data-en="All rights reserved." data-de="Alle Rechte vorbehalten.">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+    <script>
+        // Handle contact form submission
+        document.getElementById('contact-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            showNotification(
+                currentLang === 'en'
+                    ? 'Thank you! Your message has been received.'
+                    : 'Vielen Dank! Ihre Nachricht wurde empfangen.'
+            );
+
+            // Reset form
+            this.reset();
+        });
+    </script>
+</body>
+</html>

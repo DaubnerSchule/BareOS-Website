@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bare Minimal - Bare OS</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/">
+                    <h1 data-en="Bare Minimal" data-de="Bare Minimal">Bare Minimal</h1>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="/" class="active" data-en="Home" data-de="Startseite">Home</a>
+                <a href="/about-us/" data-en="About Us" data-de="Über Uns">About Us</a>
+                <a href="/contact/" data-en="Contact" data-de="Kontakt">Contact</a>
+                <a href="/impress/" data-en="Impress" data-de="Impressum">Impress</a>
+                <a href="/setup/" data-en="Setup" data-de="Einrichtung">Setup</a>
+            </div>
+            <div class="nav-controls">
+                <button id="theme-toggle" class="control-btn" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button id="lang-toggle" class="control-btn" data-en="German" data-de="English">German</button>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero">
+            <div class="hero-content animate-fade-in">
+                <h1 class="hero-title" data-en="Welcome to Bare OS" data-de="Willkommen bei Bare OS">Welcome to Bare OS</h1>
+                <p class="hero-subtitle" data-en="A minimal, handcrafted operating system designed for home and business" data-de="Ein minimales, handgefertigtes Betriebssystem für Zuhause und Unternehmen">
+                    A minimal, handcrafted operating system designed for home and business
+                </p>
+                <div class="hero-buttons">
+                    <a href="/about-us/" class="btn btn-primary" data-en="Learn More" data-de="Mehr Erfahren">Learn More</a>
+                    <a href="/contact/" class="btn btn-secondary" data-en="Contact Us" data-de="Kontaktieren Sie Uns">Contact Us</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="floating-card card-1"></div>
+                <div class="floating-card card-2"></div>
+                <div class="floating-card card-3"></div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="features">
+            <h2 class="section-title" data-en="Why Choose Bare OS?" data-de="Warum Bare OS?">Why Choose Bare OS?</h2>
+            <div class="features-grid">
+                <div class="feature-card animate-slide-up">
+                    <div class="feature-icon">⚡</div>
+                    <h3 data-en="Lightning Fast" data-de="Blitzschnell">Lightning Fast</h3>
+                    <p data-en="Handcrafted from scratch for optimal performance" data-de="Von Grund auf für optimale Leistung entwickelt">
+                        Handcrafted from scratch for optimal performance
+                    </p>
+                </div>
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.1s;">
+                    <div class="feature-icon">🔧</div>
+                    <h3 data-en="Modular Design" data-de="Modulares Design">Modular Design</h3>
+                    <p data-en="Customize your OS with modular components" data-de="Passen Sie Ihr OS mit modularen Komponenten an">
+                        Customize your OS with modular components
+                    </p>
+                </div>
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="feature-icon">🛡️</div>
+                    <h3 data-en="Secure & Reliable" data-de="Sicher & Zuverlässig">Secure & Reliable</h3>
+                    <p data-en="Built with security in mind from the ground up" data-de="Von Grund auf mit Fokus auf Sicherheit entwickelt">
+                        Built with security in mind from the ground up
+                    </p>
+                </div>
+                <div class="feature-card animate-slide-up" style="animation-delay: 0.3s;">
+                    <div class="feature-icon">💼</div>
+                    <h3 data-en="Business Ready" data-de="Geschäftstauglich">Business Ready</h3>
+                    <p data-en="Perfect for both home users and enterprises" data-de="Perfekt für Heimanwender und Unternehmen">
+                        Perfect for both home users and enterprises
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="cta">
+            <div class="cta-content">
+                <h2 data-en="Ready to Experience Minimal Computing?" data-de="Bereit für minimales Computing?">
+                    Ready to Experience Minimal Computing?
+                </h2>
+                <p data-en="Join thousands of users who have already made the switch" data-de="Schließen Sie sich Tausenden von Benutzern an, die bereits gewechselt haben">
+                    Join thousands of users who have already made the switch
+                </p>
+                <a href="/contact/" class="btn btn-primary" data-en="Get Started" data-de="Jetzt Starten">Get Started</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 data-en="Bare Minimal" data-de="Bare Minimal">Bare Minimal</h3>
+                <p data-en="Crafting the future of minimal computing" data-de="Die Zukunft des minimalen Computings gestalten">
+                    Crafting the future of minimal computing
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4 data-en="Quick Links" data-de="Schnellzugriff">Quick Links</h4>
+                <a href="/about-us/" data-en="About Us" data-de="Über Uns">About Us</a>
+                <a href="/contact/" data-en="Contact" data-de="Kontakt">Contact</a>
+                <a href="/impress/" data-en="Impress" data-de="Impressum">Impress</a>
+                <a href="/datenschutzrichtlinien/" data-en="Privacy Policy" data-de="Datenschutzrichtlinien">Privacy Policy</a>
+                <a href="/credit/" data-en="Credits" data-de="Danksagungen">Credits</a>
+            </div>
+            <div class="footer-section">
+                <h4 data-en="Resources" data-de="Ressourcen">Resources</h4>
+                <a href="/setup/" data-en="Setup" data-de="Einrichtung">Setup</a>
+                <a href="/admin/" data-en="Admin" data-de="Admin">Admin</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Bare Minimal. <span data-en="All rights reserved." data-de="Alle Rechte vorbehalten.">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

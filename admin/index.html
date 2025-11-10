@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Bare Minimal</title>
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/">
+                    <h1 data-en="Bare Minimal" data-de="Bare Minimal">Bare Minimal</h1>
+                </a>
+            </div>
+            <div class="nav-links">
+                <a href="/" data-en="Home" data-de="Startseite">Home</a>
+                <a href="/about-us/" data-en="About Us" data-de="Über Uns">About Us</a>
+                <a href="/contact/" data-en="Contact" data-de="Kontakt">Contact</a>
+                <a href="/impress/" data-en="Impress" data-de="Impressum">Impress</a>
+                <a href="/setup/" data-en="Setup" data-de="Einrichtung">Setup</a>
+            </div>
+            <div class="nav-controls">
+                <button id="theme-toggle" class="control-btn" aria-label="Toggle theme">
+                    <span class="theme-icon">🌙</span>
+                </button>
+                <button id="lang-toggle" class="control-btn" data-en="German" data-de="English">German</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="content-page">
+        <section class="page-header">
+            <h1 data-en="Admin Panel" data-de="Admin-Panel">Admin Panel</h1>
+            <p data-en="Manage your Bare OS website" data-de="Verwalten Sie Ihre Bare OS-Website">Manage your Bare OS website</p>
+        </section>
+
+        <section class="admin-content">
+            <div class="admin-card">
+                <h2 data-en="Quick Actions" data-de="Schnellaktionen">Quick Actions</h2>
+                <div class="admin-buttons">
+                    <a href="/setup/" class="btn btn-primary" data-en="Go to Setup" data-de="Zur Einrichtung">Go to Setup</a>
+                    <button class="btn btn-secondary" data-en="Clear Cache" data-de="Cache leeren">Clear Cache</button>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <h2 data-en="Site Statistics" data-de="Website-Statistiken">Site Statistics</h2>
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label" data-en="Total Visits" data-de="Besuche insgesamt">Total Visits</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">8</div>
+                        <div class="stat-label" data-en="Pages" data-de="Seiten">Pages</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">0</div>
+                        <div class="stat-label" data-en="Images Uploaded" data-de="Hochgeladene Bilder">Images Uploaded</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="admin-card">
+                <h2 data-en="Recent Activity" data-de="Letzte Aktivitäten">Recent Activity</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <span data-en="Website created" data-de="Website erstellt">Website created</span>
+                        <span class="activity-time">Just now</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3 data-en="Bare Minimal" data-de="Bare Minimal">Bare Minimal</h3>
+                <p data-en="Crafting the future of minimal computing" data-de="Die Zukunft des minimalen Computings gestalten">
+                    Crafting the future of minimal computing
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4 data-en="Quick Links" data-de="Schnellzugriff">Quick Links</h4>
+                <a href="/about-us/" data-en="About Us" data-de="Über Uns">About Us</a>
+                <a href="/contact/" data-en="Contact" data-de="Kontakt">Contact</a>
+                <a href="/impress/" data-en="Impress" data-de="Impressum">Impress</a>
+                <a href="/datenschutzrichtlinien/" data-en="Privacy Policy" data-de="Datenschutzrichtlinien">Privacy Policy</a>
+                <a href="/credit/" data-en="Credits" data-de="Danksagungen">Credits</a>
+            </div>
+            <div class="footer-section">
+                <h4 data-en="Resources" data-de="Ressourcen">Resources</h4>
+                <a href="/setup/" data-en="Setup" data-de="Einrichtung">Setup</a>
+                <a href="/admin/" data-en="Admin" data-de="Admin">Admin</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 Bare Minimal. <span data-en="All rights reserved." data-de="Alle Rechte vorbehalten.">All rights reserved.</span></p>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+</body>
+</html>
