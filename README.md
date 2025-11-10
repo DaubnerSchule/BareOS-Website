@@ -1,0 +1,2 @@
+# BareOS-Website
+ONLY FOR SCHOOL
