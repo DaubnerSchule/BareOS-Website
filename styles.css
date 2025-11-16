@@ -950,7 +950,7 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: calc(var(--spacing-xl) * 2) var(--spacing-md) var(--spacing-xl);
+    padding: calc(var(--spacing-xl) * 2.5) var(--spacing-md) var(--spacing-xl);
 }
 
 .error-content {
