@@ -291,9 +291,15 @@ function removeCreditItem(index) {
 function initConfigActions() {
     const saveBtn = document.getElementById('save-config-btn');
     const resetBtn = document.getElementById('reset-config-btn');
+    const exportBtn = document.getElementById('export-config-btn');
+    const importBtn = document.getElementById('import-config-btn');
+    const importInput = document.getElementById('import-config-input');
 
     saveBtn.addEventListener('click', saveConfiguration);
     resetBtn.addEventListener('click', resetConfiguration);
+    exportBtn.addEventListener('click', exportConfiguration);
+    importBtn.addEventListener('click', () => importInput.click());
+    importInput.addEventListener('change', importConfiguration);
 }
 
 function saveConfiguration() {
@@ -307,6 +313,95 @@ function saveConfiguration() {
     );
 }
 
+function exportConfiguration() {
+    const config = {
+        version: '1.0.0',
+        lastModified: new Date().toISOString(),
+        images: JSON.parse(localStorage.getItem('uploadedImages') || '{}'),
+        teamImages: JSON.parse(localStorage.getItem('teamImages') || '{}'),
+        credits: JSON.parse(localStorage.getItem('credits') || '[]'),
+        theme: localStorage.getItem('theme') || 'light',
+        language: localStorage.getItem('language') || 'en'
+    };
+
+    const dataStr = JSON.stringify(config, null, 2);
+    const dataBlob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(dataBlob);
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `config-${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    showNotification(
+        currentLang === 'en'
+            ? `Configuration exported successfully!`
+            : `Konfiguration erfolgreich exportiert!`
+    );
+}
+
+function importConfiguration(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        try {
+            const config = JSON.parse(e.target.result);
+
+            // Validate config structure
+            if (!config.version) {
+                throw new Error('Invalid config file: missing version');
+            }
+
+            // Import data to localStorage
+            if (config.images) {
+                localStorage.setItem('uploadedImages', JSON.stringify(config.images));
+            }
+            if (config.teamImages) {
+                localStorage.setItem('teamImages', JSON.stringify(config.teamImages));
+            }
+            if (config.credits) {
+                localStorage.setItem('credits', JSON.stringify(config.credits));
+                credits = config.credits;
+            }
+            if (config.theme) {
+                localStorage.setItem('theme', config.theme);
+            }
+            if (config.language) {
+                localStorage.setItem('language', config.language);
+            }
+
+            showNotification(
+                currentLang === 'en'
+                    ? `Configuration imported successfully! Reloading page...`
+                    : `Konfiguration erfolgreich importiert! Seite wird neu geladen...`
+            );
+
+            // Reload page to apply changes
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
+
+        } catch (error) {
+            showNotification(
+                currentLang === 'en'
+                    ? `Error importing configuration: ${error.message}`
+                    : `Fehler beim Importieren der Konfiguration: ${error.message}`,
+                true
+            );
+        }
+    };
+
+    reader.readAsText(file);
+
+    // Reset input so same file can be selected again
+    event.target.value = '';
+}
+
 function resetConfiguration() {
     if (confirm(currentLang === 'en'
         ? 'Are you sure you want to reset all configuration? This cannot be undone.'
@@ -315,22 +410,22 @@ function resetConfiguration() {
         // Clear all data
         localStorage.removeItem('uploadedImages');
         localStorage.removeItem('credits');
+        localStorage.removeItem('teamImages');
 
         // Reset state
         uploadedImages = {};
         credits = [];
 
-        // Reload UI
-        imageSlots.forEach(slot => {
-            removeImage(slot);
-        });
-        loadCredits();
-
         showNotification(
             currentLang === 'en'
-                ? `Configuration reset successfully!`
-                : `Konfiguration erfolgreich zurückgesetzt!`
+                ? `Configuration reset successfully! Reloading page...`
+                : `Konfiguration erfolgreich zurückgesetzt! Seite wird neu geladen...`
         );
+
+        // Reload page to clear all UI
+        setTimeout(() => {
+            location.reload();
+        }, 1500);
     }
 }
 
