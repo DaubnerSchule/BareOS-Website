@@ -946,11 +946,11 @@ main {
 
 /* ===== 404 Error Page ===== */
 .error-page {
-    min-height: 60vh;
+    min-height: 70vh;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: var(--spacing-xl) var(--spacing-md);
+    padding: calc(var(--spacing-xl) * 2) var(--spacing-md) var(--spacing-xl);
 }
 
 .error-content {
