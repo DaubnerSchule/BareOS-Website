@@ -339,6 +339,122 @@ function initSetup() {
     initImageSlots();
     initCreditsManagement();
     initConfigActions();
+    initTeamImages();
+}
+
+// ===== Team Images Management =====
+function initTeamImages() {
+    const teamSlots = document.querySelectorAll('.team-image-slot');
+
+    teamSlots.forEach(slot => {
+        const slotContent = slot.querySelector('.slot-content');
+        const fileInput = slot.querySelector('.team-file-input');
+        const slotImage = slot.querySelector('.slot-image');
+        const slotPlaceholder = slot.querySelector('.slot-placeholder');
+        const slotInfo = slot.querySelector('.slot-info');
+        const imageName = slot.querySelector('.image-name');
+        const removeBtn = slot.querySelector('.remove-image-btn');
+        const memberId = slot.dataset.teamMember;
+
+        // Load saved image if exists
+        loadTeamImage(memberId, slotImage, slotPlaceholder, slotInfo, imageName, slotContent);
+
+        // Click to select file
+        slotContent.addEventListener('click', () => {
+            if (slotContent.classList.contains('empty')) {
+                fileInput.click();
+            }
+        });
+
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                handleTeamImageUpload(file, memberId, slotImage, slotPlaceholder, slotInfo, imageName, slotContent);
+            }
+        });
+
+        // Drag and drop
+        slotContent.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            slotContent.classList.add('drag-over');
+        });
+
+        slotContent.addEventListener('dragleave', () => {
+            slotContent.classList.remove('drag-over');
+        });
+
+        slotContent.addEventListener('drop', (e) => {
+            e.preventDefault();
+            slotContent.classList.remove('drag-over');
+
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                handleTeamImageUpload(file, memberId, slotImage, slotPlaceholder, slotInfo, imageName, slotContent);
+            }
+        });
+
+        // Remove button
+        removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            removeTeamImage(memberId, slotImage, slotPlaceholder, slotInfo, slotContent);
+        });
+    });
+}
+
+function handleTeamImageUpload(file, memberId, slotImage, slotPlaceholder, slotInfo, imageName, slotContent) {
+    const reader = new FileReader();
+
+    reader.onload = (e) => {
+        const imageData = e.target.result;
+
+        // Save to localStorage
+        const teamImages = JSON.parse(localStorage.getItem('teamImages') || '{}');
+        teamImages[memberId] = {
+            data: imageData,
+            name: file.name
+        };
+        localStorage.setItem('teamImages', JSON.stringify(teamImages));
+
+        // Display image
+        slotImage.src = imageData;
+        slotImage.style.display = 'block';
+        slotPlaceholder.style.display = 'none';
+        slotInfo.style.display = 'flex';
+        imageName.textContent = file.name;
+        slotContent.classList.remove('empty');
+
+        showNotification(`Team Member ${memberId} image uploaded successfully`);
+    };
+
+    reader.readAsDataURL(file);
+}
+
+function loadTeamImage(memberId, slotImage, slotPlaceholder, slotInfo, imageName, slotContent) {
+    const teamImages = JSON.parse(localStorage.getItem('teamImages') || '{}');
+
+    if (teamImages[memberId]) {
+        slotImage.src = teamImages[memberId].data;
+        slotImage.style.display = 'block';
+        slotPlaceholder.style.display = 'none';
+        slotInfo.style.display = 'flex';
+        imageName.textContent = teamImages[memberId].name;
+        slotContent.classList.remove('empty');
+    }
+}
+
+function removeTeamImage(memberId, slotImage, slotPlaceholder, slotInfo, slotContent) {
+    const teamImages = JSON.parse(localStorage.getItem('teamImages') || '{}');
+    delete teamImages[memberId];
+    localStorage.setItem('teamImages', JSON.stringify(teamImages));
+
+    slotImage.src = '';
+    slotImage.style.display = 'none';
+    slotPlaceholder.style.display = 'flex';
+    slotInfo.style.display = 'none';
+    slotContent.classList.add('empty');
+
+    showNotification(`Team Member ${memberId} image removed`);
 }
 
 // Initialize when DOM is ready

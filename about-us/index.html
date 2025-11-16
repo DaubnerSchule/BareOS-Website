@@ -77,7 +77,7 @@
                     <div class="team-card" data-member="1">
                         <div class="team-card-inner">
                             <div class="team-card-image">
-                                <img src="https://via.placeholder.com/300x300/e91e63/ffffff?text=Team+Member+1" alt="Team Member 1">
+                                <img src="https://placehold.co/300x300/e91e63/ffffff?text=Team+Member+1" alt="Team Member 1">
                             </div>
                             <div class="team-card-content">
                                 <h3 data-en="Team Member 1" data-de="Teammitglied 1">Team Member 1</h3>
@@ -89,7 +89,7 @@
                     <div class="team-card" data-member="2">
                         <div class="team-card-inner">
                             <div class="team-card-image">
-                                <img src="https://via.placeholder.com/300x300/2196f3/ffffff?text=Team+Member+2" alt="Team Member 2">
+                                <img src="https://placehold.co/300x300/2196f3/ffffff?text=Team+Member+2" alt="Team Member 2">
                             </div>
                             <div class="team-card-content">
                                 <h3 data-en="Team Member 2" data-de="Teammitglied 2">Team Member 2</h3>
@@ -101,7 +101,7 @@
                     <div class="team-card" data-member="3">
                         <div class="team-card-inner">
                             <div class="team-card-image">
-                                <img src="https://via.placeholder.com/300x300/4caf50/ffffff?text=Team+Member+3" alt="Team Member 3">
+                                <img src="https://placehold.co/300x300/4caf50/ffffff?text=Team+Member+3" alt="Team Member 3">
                             </div>
                             <div class="team-card-content">
                                 <h3 data-en="Team Member 3" data-de="Teammitglied 3">Team Member 3</h3>
@@ -161,45 +161,56 @@
             1: {
                 name: { en: "Team Member 1", de: "Teammitglied 1" },
                 role: { en: "Lead Developer", de: "Hauptentwickler" },
-                image: "https://via.placeholder.com/400x400/e91e63/ffffff?text=Team+Member+1",
+                image: "https://placehold.co/400x400/e91e63/ffffff?text=Team+Member+1",
                 bio: {
                     en: "Passionate about creating minimal, efficient systems. With over 10 years of experience in kernel development and system architecture, they lead the technical vision of Bare OS.",
                     de: "Leidenschaftlich daran interessiert, minimale und effiziente Systeme zu schaffen. Mit über 10 Jahren Erfahrung in Kernel-Entwicklung und Systemarchitektur leiten sie die technische Vision von Bare OS."
                 },
                 links: [
-                    { icon: "🌐", label: "Website", url: "https://example.com" },
-                    { icon: "💼", label: "LinkedIn", url: "https://linkedin.com" },
                     { icon: "🐙", label: "GitHub", url: "https://github.com" }
                 ]
             },
             2: {
                 name: { en: "Team Member 2", de: "Teammitglied 2" },
                 role: { en: "System Architect", de: "Systemarchitekt" },
-                image: "https://via.placeholder.com/400x400/2196f3/ffffff?text=Team+Member+2",
+                image: "https://placehold.co/400x400/2196f3/ffffff?text=Team+Member+2",
                 bio: {
                     en: "Expert in designing scalable and modular operating system architectures. Brings innovative solutions to complex system design challenges.",
                     de: "Experte im Design skalierbarer und modularer Betriebssystemarchitekturen. Bringt innovative Lösungen für komplexe Systemdesign-Herausforderungen."
                 },
                 links: [
-                    { icon: "🌐", label: "Website", url: "https://example.com" },
-                    { icon: "💼", label: "LinkedIn", url: "https://linkedin.com" }
+                    { icon: "🐙", label: "GitHub", url: "https://github.com" }
                 ]
             },
             3: {
                 name: { en: "Team Member 3", de: "Teammitglied 3" },
                 role: { en: "UI/UX Designer", de: "UI/UX Designer" },
-                image: "https://via.placeholder.com/400x400/4caf50/ffffff?text=Team+Member+3",
+                image: "https://placehold.co/400x400/4caf50/ffffff?text=Team+Member+3",
                 bio: {
                     en: "Crafts beautiful, intuitive user interfaces that make complex systems accessible. Believes that minimalism doesn't mean sacrificing usability.",
                     de: "Gestaltet schöne, intuitive Benutzeroberflächen, die komplexe Systeme zugänglich machen. Glaubt, dass Minimalismus nicht bedeutet, Benutzerfreundlichkeit zu opfern."
                 },
-                links: [
-                    { icon: "🎨", label: "Portfolio", url: "https://example.com" },
-                    { icon: "🐦", label: "Twitter", url: "https://twitter.com" },
-                    { icon: "💼", label: "LinkedIn", url: "https://linkedin.com" }
-                ]
+                links: []
             }
         };
+
+        // Load team images from localStorage
+        function loadTeamImages() {
+            const teamImages = JSON.parse(localStorage.getItem('teamImages') || '{}');
+
+            for (const memberId in teamImages) {
+                // Update card image
+                const cardImage = document.querySelector(`.team-card[data-member="${memberId}"] img`);
+                if (cardImage && teamImages[memberId].data) {
+                    cardImage.src = teamImages[memberId].data;
+                }
+
+                // Update member data
+                if (teamMembers[memberId]) {
+                    teamMembers[memberId].image = teamImages[memberId].data;
+                }
+            }
+        }
 
         // Modal functionality
         const modal = document.getElementById('team-modal');
@@ -277,6 +288,9 @@
                 }, 100);
             });
         }
+
+        // Load team images on page load
+        loadTeamImages();
     </script>
 </body>
 </html>
