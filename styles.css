@@ -277,6 +277,18 @@ main {
     transform: translateY(-2px);
 }
 
+.btn-tertiary {
+    background: var(--accent-tertiary);
+    color: white;
+    box-shadow: 0 4px 15px var(--shadow);
+}
+
+.btn-tertiary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px var(--shadow);
+    filter: brightness(1.1);
+}
+
 /* ===== Features Section ===== */
 .features {
     padding: var(--spacing-xl) var(--spacing-md);
