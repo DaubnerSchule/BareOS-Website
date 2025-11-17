@@ -38,62 +38,27 @@
         <section class="contact-content">
             <div class="disclaimer-box" style="margin-bottom: var(--spacing-xl);">
                 <h2 data-en="⚠️ Educational Project Notice" data-de="⚠️ Hinweis zum Schulprojekt">⚠️ Educational Project Notice</h2>
-                <p data-en="This is a school project. Bare OS is a fictional operating system created for educational purposes only. There is no actual product, company, or commercial service. The contact information shown below is for demonstration purposes only." data-de="Dies ist ein Schulprojekt. Bare OS ist ein fiktives Betriebssystem, das ausschließlich zu Bildungszwecken erstellt wurde. Es gibt kein echtes Produkt, keine Firma und keinen kommerziellen Service. Die unten angezeigten Kontaktinformationen dienen nur zu Demonstrationszwecken.">
-                    <strong>This is a school project.</strong> Bare OS is a fictional operating system created for educational purposes only. There is no actual product, company, or commercial service. The contact information shown below is for demonstration purposes only.
+                <p data-en="This is a school project. Bare OS is a fictional operating system created for educational purposes only. There is no actual product, company, or commercial service." data-de="Dies ist ein Schulprojekt. Bare OS ist ein fiktives Betriebssystem, das ausschließlich zu Bildungszwecken erstellt wurde. Es gibt kein echtes Produkt, keine Firma und keinen kommerziellen Service.">
+                    <strong>This is a school project.</strong> Bare OS is a fictional operating system created for educational purposes only. There is no actual product, company, or commercial service.
                 </p>
             </div>
-        </section>
 
-        <section class="contact-content">
-            <div class="contact-grid">
-                <div class="contact-info">
-                    <div class="contact-card animate-fade-in">
-                        <div class="contact-icon">📧</div>
-                        <h3 data-en="Email" data-de="E-Mail">Email</h3>
-                        <p>info@bareminimal.example</p>
-                        <a href="mailto:info@bareminimal.example" class="btn btn-secondary" data-en="Send Email" data-de="E-Mail senden">Send Email</a>
-                    </div>
-
-                    <div class="contact-card animate-fade-in" style="animation-delay: 0.1s;">
-                        <div class="contact-icon">📞</div>
-                        <h3 data-en="Phone" data-de="Telefon">Phone</h3>
-                        <p>+49 123 456789</p>
-                        <a href="tel:+49123456789" class="btn btn-secondary" data-en="Call Us" data-de="Anrufen">Call Us</a>
-                    </div>
-
-                    <div class="contact-card animate-fade-in" style="animation-delay: 0.2s;">
-                        <div class="contact-icon">📍</div>
-                        <h3 data-en="Location" data-de="Standort">Location</h3>
-                        <p>Street Address 123<br>12345 City<br>Germany</p>
-                    </div>
-                </div>
-
-                <div class="contact-form-container animate-fade-in">
-                    <h2 data-en="Send us a message" data-de="Senden Sie uns eine Nachricht">Send us a message</h2>
-                    <form class="contact-form" id="contact-form">
-                        <div class="form-group">
-                            <label data-en="Name" data-de="Name">Name</label>
-                            <input type="text" id="name" name="name" required placeholder="" tabindex="1">
-                        </div>
-
-                        <div class="form-group">
-                            <label data-en="Email" data-de="E-Mail">Email</label>
-                            <input type="email" id="email" name="email" required placeholder="" tabindex="2">
-                        </div>
-
-                        <div class="form-group">
-                            <label data-en="Subject" data-de="Betreff">Subject</label>
-                            <input type="text" id="subject" name="subject" required placeholder="" tabindex="3">
-                        </div>
-
-                        <div class="form-group">
-                            <label data-en="Message" data-de="Nachricht">Message</label>
-                            <textarea id="message" name="message" rows="6" required placeholder="" tabindex="4"></textarea>
-                        </div>
-
-                        <button type="submit" class="btn btn-primary" data-en="Send Message" data-de="Nachricht senden" tabindex="5">Send Message</button>
-                    </form>
-                </div>
+            <div class="about-section animate-fade-in">
+                <h2 data-en="Contact & Support" data-de="Kontakt & Support">Contact & Support</h2>
+                <p data-en="For questions, issues, or contributions, please visit our GitHub repository:" data-de="Bei Fragen, Problemen oder Beiträgen besuchen Sie bitte unser GitHub-Repository:">
+                    For questions, issues, or contributions, please visit our GitHub repository:
+                </p>
+                <p style="text-align: center; margin: var(--spacing-lg) 0;">
+                    <a href="https://github.com/DaubnerSchule/BareOS-Website" target="_blank" rel="noopener noreferrer" class="github-link">🐙 GitHub Repository</a>
+                </p>
+                <p data-en="How to report issues or ask questions:" data-de="So melden Sie Probleme oder stellen Fragen:">
+                    <strong data-en="How to report issues or ask questions:" data-de="So melden Sie Probleme oder stellen Fragen:">How to report issues or ask questions:</strong>
+                </p>
+                <ul>
+                    <li data-en="Open an issue in the repository" data-de="Öffnen Sie ein Issue im Repository">Open an issue in the repository</li>
+                    <li data-en="Provide a detailed description of your problem or suggestion" data-de="Geben Sie eine detaillierte Beschreibung Ihres Problems oder Vorschlags an">Provide a detailed description of your problem or suggestion</li>
+                    <li data-en="Include relevant screenshots or code snippets if applicable" data-de="Fügen Sie relevante Screenshots oder Code-Snippets hinzu, falls zutreffend">Include relevant screenshots or code snippets if applicable</li>
+                </ul>
             </div>
         </section>
     </main>
@@ -121,20 +86,5 @@
     </footer>
 
     <script src="../script.js"></script>
-    <script>
-        // Handle contact form submission
-        document.getElementById('contact-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-
-            showNotification(
-                currentLang === 'en'
-                    ? 'Thank you! Your message has been received.'
-                    : 'Vielen Dank! Ihre Nachricht wurde empfangen.'
-            );
-
-            // Reset form
-            this.reset();
-        });
-    </script>
 </body>
 </html>
