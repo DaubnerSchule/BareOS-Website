@@ -69,9 +69,47 @@
 
             <div class="about-section animate-fade-in">
                 <h2 data-en="Our Team" data-de="Unser Team">Our Team</h2>
-                <p data-en="We are a dedicated team of developers, designers, and system architects passionate about creating the best minimal operating system experience." data-de="Wir sind ein engagiertes Team aus Entwicklern, Designern und Systemarchitekten, die leidenschaftlich daran arbeiten, die beste minimale Betriebssystem-Erfahrung zu schaffen.">
-                    We are a dedicated team of developers, designers, and system architects passionate about creating the best minimal operating system experience.
+                <p data-en="Meet the passionate individuals behind Bare OS. Click on each card to learn more about our team members." data-de="Lernen Sie die leidenschaftlichen Menschen hinter Bare OS kennen. Klicken Sie auf jede Karte, um mehr über unsere Teammitglieder zu erfahren.">
+                    Meet the passionate individuals behind Bare OS. Click on each card to learn more about our team members.
                 </p>
+
+                <div class="team-grid">
+                    <div class="team-card" data-member="1">
+                        <div class="team-card-inner">
+                            <div class="team-card-image">
+                                <img src="https://placehold.co/300x300/e91e63/ffffff?text=Sebastian" alt="Sebastian">
+                            </div>
+                            <div class="team-card-content">
+                                <h3 data-en="Sebastian" data-de="Sebastian">Sebastian</h3>
+                                <p class="team-role" data-en="Entwickler1" data-de="Entwickler1">Entwickler1</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card" data-member="2">
+                        <div class="team-card-inner">
+                            <div class="team-card-image">
+                                <img src="https://placehold.co/300x300/2196f3/ffffff?text=Alex" alt="Alex">
+                            </div>
+                            <div class="team-card-content">
+                                <h3 data-en="Alex" data-de="Alex">Alex</h3>
+                                <p class="team-role" data-en="Entwickler2" data-de="Entwickler2">Entwickler2</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="team-card" data-member="3">
+                        <div class="team-card-inner">
+                            <div class="team-card-image">
+                                <img src="https://placehold.co/300x300/4caf50/ffffff?text=Lukas" alt="Lukas">
+                            </div>
+                            <div class="team-card-content">
+                                <h3 data-en="Lukas" data-de="Lukas">Lukas</h3>
+                                <p class="team-role" data-en="Entwickler3" data-de="Entwickler3">Entwickler3</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
         </section>
     </main>
@@ -90,7 +128,6 @@
                 <a href="/contact/" data-en="Contact" data-de="Kontakt">Contact</a>
                 <a href="/impress/" data-en="Impress" data-de="Impressum">Impress</a>
                 <a href="/datenschutzrichtlinien/" data-en="Privacy Policy" data-de="Datenschutzrichtlinien">Privacy Policy</a>
-                <a href="/credit/" data-en="Credits" data-de="Danksagungen">Credits</a>
             </div>
         </div>
         <div class="footer-bottom">
@@ -98,6 +135,162 @@
         </div>
     </footer>
 
+    <!-- Team Member Modal -->
+    <div id="team-modal" class="team-modal">
+        <div class="team-modal-overlay"></div>
+        <div class="team-modal-content">
+            <button class="team-modal-close" aria-label="Close modal">&times;</button>
+            <div class="team-modal-body">
+                <div class="team-modal-image">
+                    <img id="modal-image" src="" alt="">
+                </div>
+                <div class="team-modal-info">
+                    <h2 id="modal-name"></h2>
+                    <p class="modal-role" id="modal-role"></p>
+                    <div class="modal-bio" id="modal-bio"></div>
+                    <div class="modal-links" id="modal-links"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <script src="../script.js"></script>
+    <script>
+        // Team member data
+        const teamMembers = {
+            1: {
+                name: { en: "Sebastian", de: "Sebastian" },
+                role: { en: "Entwickler1", de: "Entwickler1" },
+                image: "https://placehold.co/400x400/e91e63/ffffff?text=Sebastian",
+                bio: {
+                    en: "Specializes in low-level system programming and kernel architecture. Responsible for developing and maintaining the core kernel that powers Bare OS, ensuring maximum performance and minimal resource usage.",
+                    de: "Spezialisiert auf Low-Level-Systemprogrammierung und Kernel-Architektur. Verantwortlich für die Entwicklung und Wartung des Kernels, der Bare OS antreibt und maximale Leistung bei minimalem Ressourcenverbrauch gewährleistet."
+                },
+                links: [
+                    { icon: "🐙", label: "GitHub", url: "https://github.com/DaubnerSchule" }
+                ]
+            },
+            2: {
+                name: { en: "Alex", de: "Alex" },
+                role: { en: "Entwickler2", de: "Entwickler2" },
+                image: "https://placehold.co/400x400/2196f3/ffffff?text=Alex",
+                bio: {
+                    en: "Focuses on userspace applications and system utilities. Creates the tools and applications that users interact with, bridging the gap between the kernel and end-user experience.",
+                    de: "Konzentriert sich auf Userspace-Anwendungen und System-Utilities. Erstellt die Tools und Anwendungen, mit denen Benutzer interagieren, und schlägt die Brücke zwischen Kernel und Benutzererfahrung."
+                },
+                links: [
+                    { icon: "🐙", label: "GitHub", url: "https://github.com/SchwecherlAlex" }
+                ]
+            },
+            3: {
+                name: { en: "Lukas", de: "Lukas" },
+                role: { en: "Entwickler3", de: "Entwickler3" },
+                image: "https://placehold.co/400x400/4caf50/ffffff?text=Lukas",
+                bio: {
+                    en: "Drives the marketing strategy and community outreach for Bare OS. Passionate about communicating the vision of minimalism and bringing the project to a wider audience.",
+                    de: "Treibt die Marketing-Strategie und Community-Reichweite für Bare OS voran. Leidenschaftlich daran interessiert, die Vision des Minimalismus zu kommunizieren und das Projekt einem breiteren Publikum zugänglich zu machen."
+                },
+                links: []
+            }
+        };
+
+        // Load team images from localStorage
+        function loadTeamImages() {
+            const teamImages = JSON.parse(localStorage.getItem('teamImages') || '{}');
+
+            for (const memberId in teamImages) {
+                // Update card image
+                const cardImage = document.querySelector(`.team-card[data-member="${memberId}"] img`);
+                if (cardImage && teamImages[memberId].data) {
+                    cardImage.src = teamImages[memberId].data;
+                }
+
+                // Update member data
+                if (teamMembers[memberId]) {
+                    teamMembers[memberId].image = teamImages[memberId].data;
+                }
+            }
+        }
+
+        // Modal functionality
+        const modal = document.getElementById('team-modal');
+        const modalOverlay = document.querySelector('.team-modal-overlay');
+        const modalClose = document.querySelector('.team-modal-close');
+        const teamCards = document.querySelectorAll('.team-card');
+
+        function openModal(memberId) {
+            const member = teamMembers[memberId];
+            const lang = localStorage.getItem('language') || 'en';
+
+            // Populate modal content
+            document.getElementById('modal-image').src = member.image;
+            document.getElementById('modal-image').alt = member.name[lang];
+            document.getElementById('modal-name').textContent = member.name[lang];
+            document.getElementById('modal-role').textContent = member.role[lang];
+            document.getElementById('modal-bio').textContent = member.bio[lang];
+
+            // Add links
+            const linksContainer = document.getElementById('modal-links');
+            linksContainer.innerHTML = member.links.map(link =>
+                `<a href="${link.url}" target="_blank" rel="noopener noreferrer" class="modal-link">
+                    <span class="link-icon">${link.icon}</span>
+                    <span class="link-label">${link.label}</span>
+                </a>`
+            ).join('');
+
+            // Show modal
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal() {
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Event listeners
+        teamCards.forEach(card => {
+            card.addEventListener('click', () => {
+                const memberId = card.dataset.member;
+                openModal(memberId);
+            });
+        });
+
+        modalClose.addEventListener('click', closeModal);
+        modalOverlay.addEventListener('click', closeModal);
+
+        // Close on ESC key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+
+        // Update modal content when language changes
+        const originalLangToggle = document.getElementById('lang-toggle');
+        if (originalLangToggle) {
+            originalLangToggle.addEventListener('click', () => {
+                setTimeout(() => {
+                    if (modal.classList.contains('active')) {
+                        // Re-open current modal to update language
+                        const currentImage = document.getElementById('modal-image').src;
+                        const memberId = Object.keys(teamMembers).find(id =>
+                            teamMembers[id].image === currentImage
+                        );
+                        if (memberId) {
+                            const member = teamMembers[memberId];
+                            const lang = localStorage.getItem('language') || 'en';
+                            document.getElementById('modal-name').textContent = member.name[lang];
+                            document.getElementById('modal-role').textContent = member.role[lang];
+                            document.getElementById('modal-bio').textContent = member.bio[lang];
+                        }
+                    }
+                }, 100);
+            });
+        }
+
+        // Load team images on page load
+        loadTeamImages();
+    </script>
 </body>
 </html>

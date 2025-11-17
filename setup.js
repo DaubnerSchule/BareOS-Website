@@ -291,9 +291,15 @@ function removeCreditItem(index) {
 function initConfigActions() {
     const saveBtn = document.getElementById('save-config-btn');
     const resetBtn = document.getElementById('reset-config-btn');
+    const exportBtn = document.getElementById('export-config-btn');
+    const importBtn = document.getElementById('import-config-btn');
+    const importInput = document.getElementById('import-config-input');
 
     saveBtn.addEventListener('click', saveConfiguration);
     resetBtn.addEventListener('click', resetConfiguration);
+    exportBtn.addEventListener('click', exportConfiguration);
+    importBtn.addEventListener('click', () => importInput.click());
+    importInput.addEventListener('change', importConfiguration);
 }
 
 function saveConfiguration() {
@@ -307,6 +313,95 @@ function saveConfiguration() {
     );
 }
 
+function exportConfiguration() {
+    const config = {
+        version: '1.0.0',
+        lastModified: new Date().toISOString(),
+        images: JSON.parse(localStorage.getItem('uploadedImages') || '{}'),
+        teamImages: JSON.parse(localStorage.getItem('teamImages') || '{}'),
+        credits: JSON.parse(localStorage.getItem('credits') || '[]'),
+        theme: localStorage.getItem('theme') || 'light',
+        language: localStorage.getItem('language') || 'en'
+    };
+
+    const dataStr = JSON.stringify(config, null, 2);
+    const dataBlob = new Blob([dataStr], { type: 'application/json' });
+    const url = URL.createObjectURL(dataBlob);
+
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `config-${new Date().toISOString().split('T')[0]}.json`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+
+    showNotification(
+        currentLang === 'en'
+            ? `Configuration exported successfully!`
+            : `Konfiguration erfolgreich exportiert!`
+    );
+}
+
+function importConfiguration(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+
+    const reader = new FileReader();
+    reader.onload = (e) => {
+        try {
+            const config = JSON.parse(e.target.result);
+
+            // Validate config structure
+            if (!config.version) {
+                throw new Error('Invalid config file: missing version');
+            }
+
+            // Import data to localStorage
+            if (config.images) {
+                localStorage.setItem('uploadedImages', JSON.stringify(config.images));
+            }
+            if (config.teamImages) {
+                localStorage.setItem('teamImages', JSON.stringify(config.teamImages));
+            }
+            if (config.credits) {
+                localStorage.setItem('credits', JSON.stringify(config.credits));
+                credits = config.credits;
+            }
+            if (config.theme) {
+                localStorage.setItem('theme', config.theme);
+            }
+            if (config.language) {
+                localStorage.setItem('language', config.language);
+            }
+
+            showNotification(
+                currentLang === 'en'
+                    ? `Configuration imported successfully! Reloading page...`
+                    : `Konfiguration erfolgreich importiert! Seite wird neu geladen...`
+            );
+
+            // Reload page to apply changes
+            setTimeout(() => {
+                location.reload();
+            }, 1500);
+
+        } catch (error) {
+            showNotification(
+                currentLang === 'en'
+                    ? `Error importing configuration: ${error.message}`
+                    : `Fehler beim Importieren der Konfiguration: ${error.message}`,
+                true
+            );
+        }
+    };
+
+    reader.readAsText(file);
+
+    // Reset input so same file can be selected again
+    event.target.value = '';
+}
+
 function resetConfiguration() {
     if (confirm(currentLang === 'en'
         ? 'Are you sure you want to reset all configuration? This cannot be undone.'
@@ -315,22 +410,22 @@ function resetConfiguration() {
         // Clear all data
         localStorage.removeItem('uploadedImages');
         localStorage.removeItem('credits');
+        localStorage.removeItem('teamImages');
 
         // Reset state
         uploadedImages = {};
         credits = [];
 
-        // Reload UI
-        imageSlots.forEach(slot => {
-            removeImage(slot);
-        });
-        loadCredits();
-
         showNotification(
             currentLang === 'en'
-                ? `Configuration reset successfully!`
-                : `Konfiguration erfolgreich zurückgesetzt!`
+                ? `Configuration reset successfully! Reloading page...`
+                : `Konfiguration erfolgreich zurückgesetzt! Seite wird neu geladen...`
         );
+
+        // Reload page to clear all UI
+        setTimeout(() => {
+            location.reload();
+        }, 1500);
     }
 }
 
@@ -339,6 +434,122 @@ function initSetup() {
     initImageSlots();
     initCreditsManagement();
     initConfigActions();
+    initTeamImages();
+}
+
+// ===== Team Images Management =====
+function initTeamImages() {
+    const teamSlots = document.querySelectorAll('.team-image-slot');
+
+    teamSlots.forEach(slot => {
+        const slotContent = slot.querySelector('.slot-content');
+        const fileInput = slot.querySelector('.team-file-input');
+        const slotImage = slot.querySelector('.slot-image');
+        const slotPlaceholder = slot.querySelector('.slot-placeholder');
+        const slotInfo = slot.querySelector('.slot-info');
+        const imageName = slot.querySelector('.image-name');
+        const removeBtn = slot.querySelector('.remove-image-btn');
+        const memberId = slot.dataset.teamMember;
+
+        // Load saved image if exists
+        loadTeamImage(memberId, slotImage, slotPlaceholder, slotInfo, imageName, slotContent);
+
+        // Click to select file
+        slotContent.addEventListener('click', () => {
+            if (slotContent.classList.contains('empty')) {
+                fileInput.click();
+            }
+        });
+
+        // File input change
+        fileInput.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                handleTeamImageUpload(file, memberId, slotImage, slotPlaceholder, slotInfo, imageName, slotContent);
+            }
+        });
+
+        // Drag and drop
+        slotContent.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            slotContent.classList.add('drag-over');
+        });
+
+        slotContent.addEventListener('dragleave', () => {
+            slotContent.classList.remove('drag-over');
+        });
+
+        slotContent.addEventListener('drop', (e) => {
+            e.preventDefault();
+            slotContent.classList.remove('drag-over');
+
+            const file = e.dataTransfer.files[0];
+            if (file && file.type.startsWith('image/')) {
+                handleTeamImageUpload(file, memberId, slotImage, slotPlaceholder, slotInfo, imageName, slotContent);
+            }
+        });
+
+        // Remove button
+        removeBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            removeTeamImage(memberId, slotImage, slotPlaceholder, slotInfo, slotContent);
+        });
+    });
+}
+
+function handleTeamImageUpload(file, memberId, slotImage, slotPlaceholder, slotInfo, imageName, slotContent) {
+    const reader = new FileReader();
+
+    reader.onload = (e) => {
+        const imageData = e.target.result;
+
+        // Save to localStorage
+        const teamImages = JSON.parse(localStorage.getItem('teamImages') || '{}');
+        teamImages[memberId] = {
+            data: imageData,
+            name: file.name
+        };
+        localStorage.setItem('teamImages', JSON.stringify(teamImages));
+
+        // Display image
+        slotImage.src = imageData;
+        slotImage.style.display = 'block';
+        slotPlaceholder.style.display = 'none';
+        slotInfo.style.display = 'flex';
+        imageName.textContent = file.name;
+        slotContent.classList.remove('empty');
+
+        showNotification(`Team Member ${memberId} image uploaded successfully`);
+    };
+
+    reader.readAsDataURL(file);
+}
+
+function loadTeamImage(memberId, slotImage, slotPlaceholder, slotInfo, imageName, slotContent) {
+    const teamImages = JSON.parse(localStorage.getItem('teamImages') || '{}');
+
+    if (teamImages[memberId]) {
+        slotImage.src = teamImages[memberId].data;
+        slotImage.style.display = 'block';
+        slotPlaceholder.style.display = 'none';
+        slotInfo.style.display = 'flex';
+        imageName.textContent = teamImages[memberId].name;
+        slotContent.classList.remove('empty');
+    }
+}
+
+function removeTeamImage(memberId, slotImage, slotPlaceholder, slotInfo, slotContent) {
+    const teamImages = JSON.parse(localStorage.getItem('teamImages') || '{}');
+    delete teamImages[memberId];
+    localStorage.setItem('teamImages', JSON.stringify(teamImages));
+
+    slotImage.src = '';
+    slotImage.style.display = 'none';
+    slotPlaceholder.style.display = 'flex';
+    slotInfo.style.display = 'none';
+    slotContent.classList.add('empty');
+
+    showNotification(`Team Member ${memberId} image removed`);
 }
 
 // Initialize when DOM is ready
